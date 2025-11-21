@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { User, Calendar, Pill, MessageSquare, LogOut, Users, ClipboardList, Activity, FileText, Plus, Edit, Trash2, Search, Save, X, DollarSign, Database } from 'lucide-react';
+import { User, Calendar, Pill, MessageSquare, LogOut, Users, ClipboardList, Activity, FileText, Plus, Edit, Trash2, Search, Save, X, DollarSign } from 'lucide-react';
 
 const KlinikSentosaSystem = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -371,17 +371,6 @@ const KlinikSentosaSystem = () => {
                       <MessageSquare className={`w-5 h-5 ${activeMenu === 'complaints' ? 'text-cyber-green' : ''}`} />
                       <span className="font-medium">Keluhan & Saran</span>
                     </button>
-                    <button
-                      onClick={() => setActiveMenu('database')}
-                      className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-smooth ${
-                        activeMenu === 'database' 
-                          ? 'bg-gradient-to-r from-cyber-green/20 to-cyber-green-glow/10 text-cyber-green border border-cyber-green/30 shadow-lg' 
-                          : 'hover:bg-muted/50 text-muted-foreground hover:text-foreground'
-                      }`}
-                    >
-                      <Database className={`w-5 h-5 ${activeMenu === 'database' ? 'text-cyber-green' : ''}`} />
-                      <span className="font-medium">Database Design</span>
-                    </button>
                   </>
                 )}
 
@@ -520,7 +509,6 @@ const KlinikSentosaSystem = () => {
                 handleComplaintResponse={handleComplaintResponse}
               />
             )}
-            {activeMenu === 'database' && <DatabaseDesignPage />}
           </div>
         </div>
       </div>
@@ -1333,75 +1321,6 @@ const ComplaintsPage = ({ complaints, handleComplaintResponse }: any) => {
   );
 };
 
-const DatabaseDesignPage = () => {
-  const tables = [
-    { name: 'Patients', icon: Users, x: 50, y: 50, fields: ['id', 'name', 'nik', 'dob', 'gender', 'address', 'contact'] },
-    { name: 'Visits', icon: Calendar, x: 300, y: 50, fields: ['id', 'patient_id', 'visit_date', 'queue_no', 'status'] },
-    { name: 'Prescriptions', icon: FileText, x: 550, y: 50, fields: ['id', 'visit_id', 'date', 'status'] },
-    { name: 'Drugs', icon: Pill, x: 175, y: 250, fields: ['id', 'name', 'stock', 'unit_price', 'expiry_date'] },
-    { name: 'Transactions', icon: DollarSign, x: 425, y: 250, fields: ['id', 'visit_id', 'amount', 'payment_method'] },
-    { name: 'Schedules', icon: ClipboardList, x: 300, y: 400, fields: ['id', 'date', 'doctor', 'status'] },
-  ];
-
-  return (
-    <div className="space-y-6">
-      <h2 className="text-3xl font-bold text-cyber-green text-glow">Database Design</h2>
-
-      <div className="glass-card rounded-xl p-8 border border-border/30 relative overflow-hidden" style={{ minHeight: '600px' }}>
-        <div className="absolute inset-0 bg-gradient-to-br from-cyber-green/5 via-transparent to-cyber-black/50"></div>
-        
-        <svg className="absolute inset-0 w-full h-full" style={{ zIndex: 0 }}>
-          <defs>
-            <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" style={{ stopColor: 'hsl(142, 95%, 50%)', stopOpacity: 0.3 }} />
-              <stop offset="100%" style={{ stopColor: 'hsl(142, 95%, 50%)', stopOpacity: 0.8 }} />
-            </linearGradient>
-          </defs>
-          
-          <line x1="150" y1="150" x2="300" y2="150" stroke="url(#lineGradient)" strokeWidth="2" className="drop-shadow-[0_0_8px_rgba(0,255,136,0.6)]" />
-          <line x1="400" y1="150" x2="550" y2="150" stroke="url(#lineGradient)" strokeWidth="2" className="drop-shadow-[0_0_8px_rgba(0,255,136,0.6)]" />
-          <line x1="275" y1="250" x2="350" y2="180" stroke="url(#lineGradient)" strokeWidth="2" className="drop-shadow-[0_0_8px_rgba(0,255,136,0.6)]" />
-          <line x1="525" y1="250" x2="450" y2="180" stroke="url(#lineGradient)" strokeWidth="2" className="drop-shadow-[0_0_8px_rgba(0,255,136,0.6)]" />
-          <line x1="350" y1="350" x2="350" y2="400" stroke="url(#lineGradient)" strokeWidth="2" className="drop-shadow-[0_0_8px_rgba(0,255,136,0.6)]" />
-        </svg>
-
-        <div className="relative z-10">
-          {tables.map((table) => (
-            <div
-              key={table.name}
-              className="absolute glass-card-hover rounded-xl p-4 border-2 border-cyber-green/40 shadow-lg"
-              style={{ 
-                left: `${table.x}px`, 
-                top: `${table.y}px`,
-                width: '200px',
-              }}
-            >
-              <div className="flex items-center gap-3 mb-3 pb-2 border-b border-cyber-green/30">
-                <div className="bg-gradient-to-br from-cyber-green to-cyber-green-glow p-2 rounded-lg">
-                  <table.icon className="w-5 h-5 text-cyber-black" />
-                </div>
-                <h3 className="font-bold text-cyber-green text-lg">{table.name}</h3>
-              </div>
-              <div className="space-y-1">
-                {table.fields.map((field) => (
-                  <div key={field} className="text-xs text-muted-foreground flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyber-green"></span>
-                    {field}
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="absolute bottom-4 left-4 glass-card p-4 rounded-xl border border-cyber-green/30 z-20">
-          <p className="text-sm text-muted-foreground mb-2">📊 Database Schema</p>
-          <p className="text-xs text-muted-foreground">Diagram visual struktur database klinik</p>
-        </div>
-      </div>
-    </div>
-  );
-};
 
 const PatientModal = ({ editingItem, onSubmit, onClose }: any) => {
   const [formData, setFormData] = useState(editingItem || {
