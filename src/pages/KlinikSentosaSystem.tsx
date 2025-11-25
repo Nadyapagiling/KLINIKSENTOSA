@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { User, Calendar, Pill, MessageSquare, LogOut, Users, ClipboardList, Activity, FileText, Plus, Edit, Trash2, Search, Save, X, DollarSign } from 'lucide-react';
+import { storage, STORAGE_KEYS } from '../utils/storage';
 
 const KlinikSentosaSystem = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -15,55 +16,94 @@ const KlinikSentosaSystem = () => {
     { username: 'apoteker', password: 'apoteker123', role: 'apoteker', name: 'Apt. John' }
   ];
 
-  const [patients, setPatients] = useState([
-    {
-      id: 'P001',
-      name: 'Budi Santoso',
-      nik: '7171012345678901',
-      dob: '1985-05-15',
-      gender: 'Laki-laki',
-      address: 'Jl. Merdeka No. 10, Manado',
-      contact: '081234567890',
-      allergy: 'Penisilin',
-      medicalHistory: 'Hipertensi'
-    }
-  ]);
+  // Initialize state from localStorage with default data
+  const [patients, setPatients] = useState(() => 
+    storage.get(STORAGE_KEYS.PATIENTS, [
+      {
+        id: 'P001',
+        name: 'Budi Santoso',
+        nik: '7171012345678901',
+        dob: '1985-05-15',
+        gender: 'Laki-laki',
+        address: 'Jl. Merdeka No. 10, Manado',
+        contact: '081234567890',
+        allergy: 'Penisilin',
+        medicalHistory: 'Hipertensi'
+      }
+    ])
+  );
 
-  const [visits, setVisits] = useState([
-    {
-      id: 'V001',
-      patientId: 'P001',
-      patientName: 'Budi Santoso',
-      visitDate: '2025-11-12',
-      queueNo: 'A001',
-      status: 'Menunggu',
-      complaint: 'Demam dan batuk',
-      diagnosis: '',
-      notes: ''
-    }
-  ]);
+  const [visits, setVisits] = useState(() =>
+    storage.get(STORAGE_KEYS.VISITS, [
+      {
+        id: 'V001',
+        patientId: 'P001',
+        patientName: 'Budi Santoso',
+        visitDate: '2025-11-12',
+        queueNo: 'A001',
+        status: 'Menunggu',
+        complaint: 'Demam dan batuk',
+        diagnosis: '',
+        notes: ''
+      }
+    ])
+  );
 
-  const [prescriptions, setPrescriptions] = useState<any[]>([]);
+  const [prescriptions, setPrescriptions] = useState<any[]>(() =>
+    storage.get(STORAGE_KEYS.PRESCRIPTIONS, [])
+  );
 
-  const [drugs, setDrugs] = useState([
-    { id: 'D001', name: 'Paracetamol 500mg', stock: 100, unitPrice: 5000, expiryDate: '2026-12-31' },
-    { id: 'D002', name: 'Amoxicillin 500mg', stock: 50, unitPrice: 15000, expiryDate: '2026-10-15' },
-    { id: 'D003', name: 'Vitamin C 1000mg', stock: 200, unitPrice: 3000, expiryDate: '2027-03-20' }
-  ]);
+  const [drugs, setDrugs] = useState(() =>
+    storage.get(STORAGE_KEYS.DRUGS, [
+      { id: 'D001', name: 'Paracetamol 500mg', stock: 100, unitPrice: 5000, expiryDate: '2026-12-31' },
+      { id: 'D002', name: 'Amoxicillin 500mg', stock: 50, unitPrice: 15000, expiryDate: '2026-10-15' },
+      { id: 'D003', name: 'Vitamin C 1000mg', stock: 200, unitPrice: 3000, expiryDate: '2027-03-20' }
+    ])
+  );
 
-  const [complaints, setComplaints] = useState([
-    {
-      id: 'C001',
-      patientId: 'P001',
-      patientName: 'Budi Santoso',
-      content: 'Pelayanan sangat baik dan ramah',
-      status: 'Baru',
-      response: '',
-      date: '2025-11-10'
-    }
-  ]);
+  const [complaints, setComplaints] = useState(() =>
+    storage.get(STORAGE_KEYS.COMPLAINTS, [
+      {
+        id: 'C001',
+        patientId: 'P001',
+        patientName: 'Budi Santoso',
+        content: 'Pelayanan sangat baik dan ramah',
+        status: 'Baru',
+        response: '',
+        date: '2025-11-10'
+      }
+    ])
+  );
 
-  const [transactions, setTransactions] = useState<any[]>([]);
+  const [transactions, setTransactions] = useState<any[]>(() =>
+    storage.get(STORAGE_KEYS.TRANSACTIONS, [])
+  );
+
+  // Auto-save to localStorage whenever data changes
+  useEffect(() => {
+    storage.set(STORAGE_KEYS.PATIENTS, patients);
+  }, [patients]);
+
+  useEffect(() => {
+    storage.set(STORAGE_KEYS.VISITS, visits);
+  }, [visits]);
+
+  useEffect(() => {
+    storage.set(STORAGE_KEYS.PRESCRIPTIONS, prescriptions);
+  }, [prescriptions]);
+
+  useEffect(() => {
+    storage.set(STORAGE_KEYS.DRUGS, drugs);
+  }, [drugs]);
+
+  useEffect(() => {
+    storage.set(STORAGE_KEYS.COMPLAINTS, complaints);
+  }, [complaints]);
+
+  useEffect(() => {
+    storage.set(STORAGE_KEYS.TRANSACTIONS, transactions);
+  }, [transactions]);
+
   const [showModal, setShowModal] = useState(false);
   const [modalType, setModalType] = useState('');
   const [editingItem, setEditingItem] = useState<any>(null);
